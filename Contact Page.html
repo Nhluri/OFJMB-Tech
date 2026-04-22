@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - TechFix</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div>
+      <img src="images/Logo.jpeg" width="45" alt="Logo">
+      <h1>OFJMB TECHNOLOGIES</h1>
+    </div>
+
+    <div>
+      <a href="HomePage.html">Dashboard</a>
+      <a href="Offers.html">What we offer</a>
+      <a href="BookAppointment.html">Book Appointment</a>
+    </div>
+
+    <div>
+      <button onclick="window.location.href='LandingPage.html'">Logout</button>
+    </div>
+  </nav>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-section">
+    <h2 style="text-align:center; margin-top:40px;">Contact Us</h2>
+
+    <form class="contact-form" onsubmit="submitContact(event)">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" placeholder="Enter subject" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" placeholder="Write your message here..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <script>
+    function submitContact(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value;
+
+      // Currently just alert, you can connect to backend later
+      alert(`Thank you, ${name}! Your message has been sent.`);
+
+      // Clear the form
+      document.querySelector(".contact-form").reset();
+    }
+  </script>
+
+</body>
+</html>

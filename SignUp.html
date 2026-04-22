@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - TechFix</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div>
+      <img src="images/Logo.jpeg" alt="Logo" width="45">
+      <h1>OFJMB TECHNOLOGIES</h1>
+    </div>
+
+    <div>
+      <a href="LandingPage.html">Home</a>
+    </div>
+
+    <div>
+      <input type="text" placeholder="Search...">
+      <button onclick="window.location.href='SignIn.html'">Sign In</button>
+      <button>Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- SIGN UP FORM -->
+  <section class="sign-up-section">
+    <h2 style="text-align:center; margin-top:50px;">Create Your Account</h2>
+    <form class="sign-up-form" onsubmit="signUp(event)">
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+
+      <label for="confirm-password">Confirm Password</label>
+      <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+  </section>
+
+<script>
+function signUp(event) {
+  event.preventDefault();
+
+  const fullname = document.getElementById("fullname").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+
+  // Password validation: at least 8 chars, 1 number, 1 uppercase, 1 lowercase
+  const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+  if (!passwordRegex.test(password)) {
+    alert("Password must be at least 8 characters, include 1 uppercase letter, 1 lowercase letter, and 1 number.");
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match");
+    return;
+  }
+
+  // Send to backend
+  fetch("http://localhost:3000/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fullname, email, password })
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(data);
+
+    if (data.includes("successful")) {
+      // Redirect after success
+      window.location.href = "HomePage.html";
+    }
+  })
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

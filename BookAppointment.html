@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment - TechFix</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div>
+      <img src="images/Logo.jpeg" width="45" alt="TechFix Logo">
+      <h1>OFJMB TECHNOLOGIES</h1>
+    </div>
+
+    <div>
+      <a href="HomePage.html">Dashboard</a>
+    </div>
+
+    <div>
+      <button onclick="window.location.href='LandingPage.html'">Logout</button>
+    </div>
+  </nav>
+
+  <!-- BOOKING FORM -->
+  <section class="booking-section">
+  <h2 style="text-align:center; margin-top:40px;">Book an Appointment</h2>
+
+  <form class="booking-form" onsubmit="bookAppointment(event)">
+    
+    <input type="text" id="fullname" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <select id="service" required>
+      <option value="">Select Service</option>
+      <option>Screen Repair</option>
+      <option>Battery Replacement</option>
+      <option>Virus Removal</option>
+    </select>
+
+    <input type="date" id="date" required>
+    <textarea id="notes" placeholder="Additional notes (optional)"></textarea>
+
+    <button type="submit">Book Appointment</button>
+
+  </form>
+</section>
+
+  <script>
+    function bookAppointment(event) {
+      event.preventDefault();
+
+      const fullname = document.getElementById("fullname").value;
+      const email = document.getElementById("email").value;
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const notes = document.getElementById("notes").value;
+
+      fetch("http://localhost:3000/book", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ fullname, email, service, date, notes })
+      })
+      .then(res => res.text())
+      .then(data => {
+        alert(data); // Shows success message
+        if(data.includes("successfully")) {
+          // Optionally clear form after success
+          document.querySelector("form").reset();
+        }
+      })
+      .catch(err => console.error(err));
+    }
+  </script>
+
+</body>
+</html>

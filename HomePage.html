@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TechFix Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div>
+      <img src="images/Logo.jpeg" width="45">
+      <h1>OFJMB TECHNOLOGIES</h1>
+    </div>
+
+    <div>
+      <a href="Gallery.html">Gallery</a>
+      <a href="BookAppointment.html">Book Appointment</a>
+      <a href="Offers.html">What were offer</a>
+      <a href="About Us.html">About Us</a>
+       <a href="Contact Page.html">Contact us</a>
+    </div>
+
+    <div>
+      <span id="username"></span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- WELCOME SECTION -->
+  <section class="hero">
+    <h2 id="welcomeMessage">Welcome!</h2>
+    <p>Manage your services and bookings here.</p>
+  </section>
+
+  <!-- SERVICES -->
+ 
+<section class="services">
+  
+  <div class="service-card">
+    <img src="images/repair.jpeg" alt="Repair Service">
+    <h3>Book a Repair</h3>
+    <p>Schedule your laptop repair easily.</p>
+  </div>
+  
+  <div class="service-card">
+    <img src="images/beforeandafter.jpeg" alt="Gallery">
+    <h3>View Gallery</h3>
+    <p>See our past repair work.</p>
+  </div>
+
+  <div class="service-card">
+    <img src="images/Launch promation.jpeg" alt="Offers">
+    <h3>Special Offers</h3>
+    <p>Check out current discounts.</p>
+  </div>
+
+</section>
+
+  <script>
+    // Get user from localStorage
+    const user = localStorage.getItem("user");
+
+    if (!user) {
+      // If not logged in, go back to landing page
+      window.location.href = "LandingPage.html";
+    } else {
+      document.getElementById("username").innerText = user;
+      document.getElementById("welcomeMessage").innerText = "Welcome, " + user;
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "LandingPage.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OFJMB TECHNOLOGIES</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <!-- LEFT -->
+    <div>
+      <img src="images/Logo.jpeg" alt="Logo" width="45">
+      <h1>OFJMB TECHNOLOGIES</h1>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <button onclick="window.location.href='SignIn.html'">Sign In</button>
+      <button onclick="window.location.href='SignUp.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <h2>Professional Laptop Repairs</h2>
+    <p>Fast. Reliable. Affordable services for all your tech needs.</p>
+    <button onclick="window.location.href='SignUp.html'">Get Started</button>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services">
+    <div class="service-card">
+      <img src="images/repair.jpeg" alt="Screen Repair">
+      <h3>Repair Services</h3>
+      <p>Fix broken or cracked screens quickly and efficiently.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="images/usedlaptop.jpeg" alt="Battery Replacement">
+      <h3>Battery Replacement</h3>
+      <p>Replace old batteries with high-quality new ones.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="images/machine.jpeg" alt="Virus Removal">
+      <h3>Virus Removal</h3>
+      <p>Clean and secure your laptop from malware and viruses.</p>
+    </div>
+  </section>
+
+  <script>
+    // Auto-scroll hero section into view smoothly on page load
+    window.addEventListener('load', () => {
+      const hero = document.getElementById('hero');
+      if (hero) {
+        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  </script>
+
+</body>
+</html>

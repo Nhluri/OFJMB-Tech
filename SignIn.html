@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign In -OFJMB TECHNOLOGIES</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div>
+    <img src="images/Logo.jpeg" width="45">
+    <h1>OFJMB TECHNOLOGIES</h1>
+  </div>
+
+  <div>
+    <a href="LandingPage.html">Home</a>
+  </div>
+
+  <div>
+    <button onclick="window.location.href='SignIn.html'">Sign In</button>
+    <button onclick="window.location.href='SignUp.html'">Sign Up</button>
+  </div>
+</nav>
+
+<section class="sign-in-section">
+  <h2 style="text-align:center;">OFJMB TECHNOLOGIES</h2>
+
+  <form class="sign-in-form" onsubmit="signIn(event)">
+    <input type="email" id="email" placeholder="Enter your email" required>
+    <input type="password" id="password" placeholder="Enter your password" required>
+
+    <button type="submit">Sign In</button>
+  </form>
+</section>
+
+<script>
+function signIn(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  fetch("http://localhost:3000/signin", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(data);
+
+    if (data.includes("Welcome")) {
+      const name = data.split(", ")[1];
+      localStorage.setItem("user", name);
+
+      window.location.href = "HomePage.html";
+    }
+  })
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
