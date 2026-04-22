@@ -94,6 +94,8 @@ app.post('/signin', (req, res) => {
   });
 });
 
+
+
 // ----------------- BOOK APPOINTMENT -----------------
 app.post('/book', (req, res) => {
   const { fullname, email, service, date, notes } = req.body;
